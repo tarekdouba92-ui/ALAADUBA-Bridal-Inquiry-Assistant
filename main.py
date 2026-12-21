@@ -62,6 +62,44 @@ def get_wedding_date_input(prompt):
                 pass
 
         print("Invalid date. Please use YYYY-MM-DD, DD/MM/YYYY, DD.MM.YYYY, or type TBD.")
+def get_country_input(prompt):
+    countries = {
+        "israel": "Israel",
+        "il": "Israel",
+        "ישראל": "Israel",
+        "uae": "United Arab Emirates",
+        "united arab emirates": "United Arab Emirates",
+        "الإمارات": "United Arab Emirates",
+        "ksa": "Saudi Arabia",
+        "saudi arabia": "Saudi Arabia",
+        "السعودية": "Saudi Arabia",
+        "iraq": "Iraq",
+        "العراق": "Iraq",
+        "qatar": "Qatar",
+        "kuwait": "Kuwait",
+        "bahrain": "Bahrain",
+        "oman": "Oman",
+        "jordan": "Jordan",
+        "uk": "United Kingdom",
+        "united kingdom": "United Kingdom",
+        "usa": "United States",
+        "united states": "United States"
+    }
+
+    while True:
+        country = input(prompt).strip()
+        normalized = country.lower()
+
+        if normalized in countries:
+            return countries[normalized]
+
+        if country:
+            confirm = input("Country not recognized. Keep it anyway? (yes/no): ").strip().lower()
+
+            if confirm == "yes":
+                return country
+
+        print("Please enter a valid country name.")
 
 def generate_reply(client_name, country, dress_type, inquiry_type):
     if inquiry_type == "1":
@@ -159,7 +197,7 @@ def save_client(client_name, phone, country, dress_type, wedding_date, language,
 def create_new_inquiry():
     client_name = get_required_input("Client name: ")
     phone = get_phone_input("Client phone: ")
-    country = get_required_input("Client country: ")
+    country = get_country_input("Client country: ")
     dress_type = get_required_input("Dress type: ")
     wedding_date = get_wedding_date_input("Wedding date: ")
     language = get_language_input("Language English/Arabic: ")
