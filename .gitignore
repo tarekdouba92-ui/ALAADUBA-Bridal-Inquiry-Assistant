@@ -6,3 +6,4 @@ __pycache__/
 main_v*_backup.py
 exports/
 *_profile_*.txt
+clients_real_v1.3.csv
