@@ -1,6 +1,7 @@
 import csv
 import os
 from datetime import datetime
+from config import CLIENTS_FILE, REPLY_FILE, EXPORT_FOLDER
 
 def get_required_input(prompt):
     while True:
@@ -159,7 +160,7 @@ ALAADUBA Team
     return reply
 
 def save_client(client_name, phone, country, dress_type, wedding_date, language, inquiry_type, status, reply):
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
     file_exists = os.path.exists(file_name)
 
     clean_reply = " ".join(reply.split())
@@ -229,7 +230,7 @@ def create_new_inquiry():
 
     print(reply)
 
-    with open("reply.txt", "w", encoding="utf-8") as file:
+    with open(REPLY_FILE, "w", encoding="utf-8") as file:
         file.write(reply)
 
     save_client(client_name, phone, country, dress_type, wedding_date, language, inquiry_label, status, reply)
@@ -237,7 +238,7 @@ def create_new_inquiry():
     print("Client saved successfully.")
 
 def view_saved_clients():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
@@ -261,7 +262,7 @@ Status: {row["Status"]}
 """)
             
 def search_client():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
@@ -293,7 +294,7 @@ Status: {row["Status"]}
     if not found:
         print("No matching client found.")
 def update_client_status():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
@@ -370,7 +371,7 @@ Current Status: {row["Status"]}
         writer.writeheader()
         writer.writerows(clients)
 def add_client_note():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
@@ -442,7 +443,7 @@ Current Notes: {row.get("Notes", "No notes yet")}
         writer.writerows(clients)
 
 def view_client_profile():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
@@ -484,7 +485,7 @@ Notes: {row.get("Notes", "No notes yet")}
         print("No matching client found.")
 
 def export_client_profile():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
@@ -518,10 +519,10 @@ def export_client_profile():
                 for char in ['\\', '/', ':', '*', '?', '"', '<', '>', '|']:
                     safe_name = safe_name.replace(char, "")
 
-                os.makedirs("exports", exist_ok=True)
+                os.makedirs(EXPORT_FOLDER, exist_ok=True)
 
                 export_time = datetime.now().strftime("%Y-%m-%d_%H-%M")
-                export_file = os.path.join("exports", f"{safe_name}_profile_{export_time}.txt")
+                export_file = os.path.join(EXPORT_FOLDER, f"{safe_name}_profile_{export_time}.txt")
 
                 profile_text = f"""
 ================================
@@ -555,7 +556,7 @@ Exported: {datetime.now().strftime("%Y-%m-%d %H:%M")}
                 print(f"Client profile exported successfully: {export_file}")
 
 def edit_client_details():
-    file_name = "clients.csv"
+    file_name = CLIENTS_FILE
 
     if not os.path.exists(file_name):
         print("No clients saved yet.")
