@@ -2,7 +2,7 @@ import csv
 import os
 from datetime import datetime
 from config import CLIENTS_FILE, REPLY_FILE, EXPORT_FOLDER
-from database import save_client
+from database import read_clients, save_client
 from replies import generate_reply
 from validators import (
     get_country_input,
@@ -56,19 +56,16 @@ def create_new_inquiry():
     print("Client saved successfully.")
 
 def view_saved_clients():
-    file_name = CLIENTS_FILE
+    clients = read_clients()
 
-    if not os.path.exists(file_name):
+    if clients is None:
         print("No clients saved yet.")
         return
 
-    with open(file_name, "r", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
+    print("\nSaved Clients:")
 
-        print("\nSaved Clients:")
-
-        for index, row in enumerate(reader, start=1):
-            print(f"""
+    for index, row in enumerate(clients, start=1):
+        print(f"""
 Client #{index}
 Name: {row["Client Name"]}
 Phone: {row["Phone"]}
@@ -80,25 +77,22 @@ Status: {row["Status"]}
 """)
             
 def search_client():
-    file_name = CLIENTS_FILE
+    clients = read_clients()
 
-    if not os.path.exists(file_name):
+    if clients is None:
         print("No clients saved yet.")
         return
 
     search_term = input("Enter client name or phone: ").lower().strip()
     found = False
 
-    with open(file_name, "r", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
+    for index, row in enumerate(clients, start=1):
+        client_name = row["Client Name"].lower()
+        phone = row["Phone"].lower()
 
-        for index, row in enumerate(reader, start=1):
-            client_name = row["Client Name"].lower()
-            phone = row["Phone"].lower()
-
-            if search_term in client_name or search_term in phone:
-                found = True
-                print(f"""
+        if search_term in client_name or search_term in phone:
+            found = True
+            print(f"""
 Client #{index}
 Name: {row["Client Name"]}
 Phone: {row["Phone"]}
@@ -261,9 +255,9 @@ Current Notes: {row.get("Notes", "No notes yet")}
         writer.writerows(clients)
 
 def view_client_profile():
-    file_name = CLIENTS_FILE
+    clients = read_clients()
 
-    if not os.path.exists(file_name):
+    if clients is None:
         print("No clients saved yet.")
         return
 
@@ -271,17 +265,14 @@ def view_client_profile():
 
     found = False
 
-    with open(file_name, "r", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
+    for index, row in enumerate(clients, start=1):
+        client_name = row.get("Client Name", "").lower()
+        phone = row.get("Phone", "").lower()
 
-        for index, row in enumerate(reader, start=1):
-            client_name = row.get("Client Name", "").lower()
-            phone = row.get("Phone", "").lower()
+        if search_term in client_name or search_term in phone:
+            found = True
 
-            if search_term in client_name or search_term in phone:
-                found = True
-
-                print(f"""
+            print(f"""
 ================================
 Full Client Profile #{index}
 ================================

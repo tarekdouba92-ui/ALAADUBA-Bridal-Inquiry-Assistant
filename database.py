@@ -40,3 +40,11 @@ def save_client(client_name, phone, country, dress_type, wedding_date, language,
             status,
             clean_reply
         ])
+
+
+def read_clients():
+    if not os.path.exists(CLIENTS_FILE):
+        return None
+
+    with open(CLIENTS_FILE, "r", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
